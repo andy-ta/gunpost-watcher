@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  gunpost-bot:
+    build: .
+    image: gunpost-discord-bot:latest
+    container_name: gunpost-bot
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TZ: ${TZ:-America/Toronto}
+      STORE_PATH: ${STORE_PATH:-/app/data/gunpost_watches.json}
+    volumes:
+      - ./data:/app/data

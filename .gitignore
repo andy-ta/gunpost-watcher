@@ -1,0 +1,53 @@
+# Python bytecode / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+.uv/
+env/
+venv/
+ENV/
+
+# uv lock + sync artifacts
+.uv.lock.db
+.uv-cache/
+
+# Build / dist
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+pip-wheel-metadata/
+
+# Logs / temp
+*.log
+*.tmp
+*.swp
+*.swo
+
+# Data & runtime
+data/
+*.db
+*.sqlite3
+
+# Environment & secrets
+.env
+.env.*
+!.env.sample
+
+# IDE / editor
+.vscode/
+.idea/
+*.iml
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Docker
+*.pid
+*.seed
+docker-compose.override.yml
