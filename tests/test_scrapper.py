@@ -15,8 +15,8 @@ def test_parse_ads():
     ads = parse_ads(html)
     assert len(ads)==1
     ad=ads[0]
-    assert ad.id=="42"
+    assert ad.id == "42"
     assert "Test Ad" in ad.title
-    assert ad.price=="$123"
-    assert ad.location=="Toronto"
+    assert ad.price == "$123"
+    assert ad.location == "Toronto"
     assert ad.url.endswith("/ad/42")

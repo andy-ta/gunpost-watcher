@@ -4,9 +4,17 @@ import os
 import yaml
 
 def setup_logging():
-    cfg_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "config", "logging.yaml")
-    alt = "/app/config/logging.yaml"
-    path = alt if os.path.exists(alt) else cfg_path
-    with open(path, "r", encoding="utf-8") as f:
-        config = yaml.safe_load(f)
-    logging.config.dictConfig(config)
+    here = os.path.dirname(__file__)            # .../src/gunpost_bot
+    repo_root = os.path.abspath(os.path.join(here, "..", ".."))  # go up to project root
+    candidates = [
+        os.path.join(repo_root, "config", "logging.yaml"),
+        "/app/config/logging.yaml",  # inside container
+    ]
+    for path in candidates:
+        if os.path.exists(path):
+            with open(path, "r", encoding="utf-8") as f:
+                config = yaml.safe_load(f)
+            logging.config.dictConfig(config)
+            return
+    # fallback: basic logging
+    logging.basicConfig(level=logging.INFO)

@@ -10,6 +10,7 @@ class Ad:
     location: str = ""
     posted: str = ""
     image: str = ""
+    summary: str = ""
 
     @property
     def key(self) -> str:
