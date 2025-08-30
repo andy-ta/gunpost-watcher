@@ -18,7 +18,7 @@ COPY src/ /app/src/
 COPY config/ /app/config/
 
 # Install dependencies (and your package) from lockfile
-RUN uv sync --frozen --no-dev
+RUN uv sync --frozen --no-dev && uv pip install --system -e .
 
 # Runtime user + writable data dir
 RUN useradd -m appuser && mkdir -p /data && chown -R appuser:appuser /app /data
@@ -27,4 +27,4 @@ USER appuser
 ENV PYTHONPATH=/app/src
 VOLUME ["/data"]
 
-CMD ["python", "-m", "gunpost_bot.discord_app.bot"]
+CMD ["python", "-m", "gunpost_watcher.discord_app.bot"]
