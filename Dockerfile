@@ -1,34 +1,30 @@
 FROM python:3.11-slim
 
 ENV PYTHONUNBUFFERED=1
-
 WORKDIR /app
 
-# system deps
+# OS deps
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates tzdata curl \
  && rm -rf /var/lib/apt/lists/*
 
-# install uv
-RUN curl -LsSf https://astral.sh/uv/install.sh | sh
-ENV PATH="/root/.cargo/bin:${PATH}"
+# Install uv (via pip = reliable on slim)
+RUN python -m pip install --no-cache-dir uv
 
-# copy metadata first for caching
+# --- Copy project FIRST so uv can build the local package (@ file:///app) ---
 COPY pyproject.toml uv.lock /app/
-
-# install deps into system
-RUN uv sync --frozen --no-dev --system
-
-# copy source + configs
+COPY README.md /app/
 COPY src/ /app/src/
 COPY config/ /app/config/
-COPY README.md /app/
 
-# non-root
-RUN useradd -m appuser && mkdir -p /app/data && chown -R appuser:appuser /app
+# Install dependencies (and your package) from lockfile
+RUN uv sync --frozen --no-dev
+
+# Runtime user + writable data dir
+RUN useradd -m appuser && mkdir -p /data && chown -R appuser:appuser /app /data
 USER appuser
 
 ENV PYTHONPATH=/app/src
-VOLUME ["/app/data"]
+VOLUME ["/data"]
 
-CMD ["python", "-m", "gunpost_watcher.discord_app.bot"]
+CMD ["python", "-m", "gunpost_bot.discord_app.bot"]
